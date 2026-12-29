@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrés Felipe Segura | Proyectos de datos</title>
+<meta name="description" content="Portafolio de Andrés Felipe Segura Suárez: proyectos de datos con Python y Power BI, con tableros que se pueden usar en línea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="band intro">
+  <nav aria-label="Principal">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#mas-proyectos">Próximos</a>
+    <a href="https://github.com/the-nett">GitHub</a>
+  </nav>
+  <!-- PRESENTACIÓN: edita este texto para hablar de ti. -->
+  <h1>Andrés Felipe Segura Suárez</h1>
+  <p>Hago proyectos de datos con Python y Power BI: limpio y uno fuentes que no se conectan entre sí, compruebo que no se pierda nada en el camino y muestro el resultado en tableros que cualquiera puede explorar.</p>
+</header>
+
+<main id="proyectos">
+
+  <article class="band proyecto" id="salud-animal-bogota">
+    <div class="titulo">
+      <h2>Salud Animal Bogotá</h2>
+      <p>Vacunación antirrábica, casos de zoonosis y animales con microchip: cuatro fuentes públicas que no se conectaban entre sí, unidas en un solo modelo de datos.</p>
+    </div>
+
+    <div class="tablero">
+      <iframe title="Tablero Salud Animal Bogotá en Power BI" src="https://app.powerbi.com/view?r=eyJrIjoiNDlhZWJiN2EtYjc4My00ZTRiLThkMDItZTQyNzg0OTdmYzFiIiwidCI6IjA3ZGE2N2EwLTFmNDMtNGU4Yy05NzdmLTVmODhiNjQ3MGVlNiIsImMiOjR9" allowfullscreen></iframe>
+    </div>
+    <p class="ayuda">Son cuatro páginas: cámbialas con las flechas al pie del tablero. <a href="https://app.powerbi.com/view?r=eyJrIjoiNDlhZWJiN2EtYjc4My00ZTRiLThkMDItZTQyNzg0OTdmYzFiIiwidCI6IjA3ZGE2N2EwLTFmNDMtNGU4Yy05NzdmLTVmODhiNjQ3MGVlNiIsImMiOjR9" target="_blank" rel="noopener">Abrir el tablero en otra pestaña</a> · <a href="https://github.com/the-nett/salud-animal-bogota">Ver el código en GitHub</a></p>
+
+    <h3>Qué muestran los datos</h3>
+    <dl class="cifras">
+      <div>
+        <dt>135 → 388 → 257</dt>
+        <dd>casos de zoonosis notificados en 2021, 2023 y 2025. Leptospirosis y brucelosis suman el 82&nbsp;% de los 1.340 casos de 2021 a 2025.</dd>
+      </div>
+      <div>
+        <dt>36&nbsp;% → 94&nbsp;%</dt>
+        <dd>de cumplimiento de reporte entre 2019 y 2025. Parte del aumento de casos puede deberse a que se reporta mejor, no a que haya más enfermedad.</dd>
+      </div>
+      <div>
+        <dt>62&nbsp;% → 26&nbsp;%</dt>
+        <dd>de cobertura antirrábica entre 2024 y 2025, pero no es una caída real de esa magnitud: cambió el censo de animales. Los vacunados bajaron cerca de 2&nbsp;%.</dd>
+      </div>
+    </dl>
+
+    <div class="detalle">
+      <section>
+        <h3>Cómo está hecho</h3>
+        <p>Un proceso en Python (pandas) limpia las fuentes y arma un modelo estrella de 5 tablas de hechos y 7 dimensiones para Power BI. El último paso compara el resultado con los archivos originales y se detiene si algo no cuadra.</p>
+      </section>
+      <section>
+        <h3>Quiénes lo hicieron</h3>
+        <p>Proyecto en equipo de Minería de Datos, Universidad de Cundinamarca (2026), con Julián Santiago Gutiérrez Rodríguez y Diego Alexander Pinzón Camargo. Después de la entrega agregué la validación automática y la ejecución con un solo comando, y conecté el tablero original del equipo al modelo estrella.</p>
+      </section>
+      <section>
+        <h3>De dónde salen los datos</h3>
+        <p><a href="https://datosabiertos.bogota.gov.co/">Datos Abiertos Bogotá</a> y <a href="https://saludata.saludcapital.gov.co/osb/">SaluData, Observatorio de Salud de Bogotá</a>. El registro de microchips tiene corte de julio de 2020.</p>
+      </section>
+    </div>
+  </article>
+
+  <!-- PROYECTO NUEVO: copia este bloque, quítale el comentario y pégalo aquí.
+  <article class="band proyecto" id="nombre-del-proyecto">
+    <div class="titulo">
+      <h2>Nombre del proyecto</h2>
+      <p>Qué problema resuelve, en una o dos frases.</p>
+    </div>
+    <div class="tablero">
+      <iframe title="Descripción del tablero" src="ENLACE" allowfullscreen></iframe>
+    </div>
+    <p class="ayuda"><a href="ENLACE" target="_blank" rel="noopener">Abrir en otra pestaña</a></p>
+  </article>
+  -->
+
+  <section class="band proximos" id="mas-proyectos">
+    <h2>Próximos proyectos</h2>
+    <p>Este espacio crecerá con cada proyecto nuevo. Mientras tanto, puedes ver mi trabajo en <a href="https://github.com/the-nett">github.com/the-nett</a>.</p>
+  </section>
+
+</main>
+</body>
+</html>

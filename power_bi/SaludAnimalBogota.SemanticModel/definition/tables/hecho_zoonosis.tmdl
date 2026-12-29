@@ -1,0 +1,111 @@
+table hecho_zoonosis
+	lineageTag: dd115b1a-6f52-57b4-9ad6-77bf1f15b16c
+
+	/// Casos notificados, no todos los existentes.
+	measure 'Total Casos Notificados' = SUM(hecho_zoonosis[casos])
+		formatString: #,0
+		lineageTag: 9be5e603-1452-5301-9b4e-3996cda24250
+
+	/// Enfermedad con más casos en la selección.
+	measure 'Evento Más Frecuente' =
+			VAR casos_por_enfermedad =
+			    FILTER(
+			        ADDCOLUMNS(VALUES(dim_evento[enfermedad]), "@casos", [Total Casos Notificados]),
+			        [@casos] > 0
+			    )
+			RETURN
+			    MAXX(TOPN(1, casos_por_enfermedad, [@casos], DESC, dim_evento[enfermedad], ASC), dim_evento[enfermedad])
+		lineageTag: a769f7f4-5065-5ab8-a55e-b953e3dac0fb
+
+	/// Primera enfermedad por número de casos.
+	measure 'Enfermedad #1 por Año' =
+			VAR casos_por_enfermedad =
+			    FILTER(
+			        ADDCOLUMNS(VALUES(dim_evento[enfermedad]), "@casos", [Total Casos Notificados]),
+			        [@casos] > 0
+			    )
+			RETURN
+			    MAXX(TOPN(1, casos_por_enfermedad, [@casos], DESC, dim_evento[enfermedad], ASC), dim_evento[enfermedad])
+		lineageTag: f86a1562-5a8f-55d0-80f5-b202754aa6f8
+
+	/// Segunda enfermedad por número de casos.
+	measure 'Enfermedad #2 por Año' =
+			VAR casos_por_enfermedad =
+			    FILTER(
+			        ADDCOLUMNS(VALUES(dim_evento[enfermedad]), "@casos", [Total Casos Notificados]),
+			        [@casos] > 0
+			    )
+			VAR hasta_2 = TOPN(2, casos_por_enfermedad, [@casos], DESC, dim_evento[enfermedad], ASC)
+			VAR antes = TOPN(1, casos_por_enfermedad, [@casos], DESC, dim_evento[enfermedad], ASC)
+			RETURN
+			    IF(COUNTROWS(hasta_2) = 2, MAXX(EXCEPT(hasta_2, antes), dim_evento[enfermedad]))
+		lineageTag: 59b8a7f3-cf0a-5aea-9810-40b896df3f1d
+
+	/// Tercera enfermedad por número de casos.
+	measure 'Enfermedad #3 por Año' =
+			VAR casos_por_enfermedad =
+			    FILTER(
+			        ADDCOLUMNS(VALUES(dim_evento[enfermedad]), "@casos", [Total Casos Notificados]),
+			        [@casos] > 0
+			    )
+			VAR hasta_3 = TOPN(3, casos_por_enfermedad, [@casos], DESC, dim_evento[enfermedad], ASC)
+			VAR antes = TOPN(2, casos_por_enfermedad, [@casos], DESC, dim_evento[enfermedad], ASC)
+			RETURN
+			    IF(COUNTROWS(hasta_3) = 3, MAXX(EXCEPT(hasta_3, antes), dim_evento[enfermedad]))
+		lineageTag: 68843c0b-e39b-57b3-88a9-07fb8af2190c
+
+	column anio
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c74ee21b-ce4f-52d6-97a3-fefce312e450
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = User
+
+	column id_localidad
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b28ab259-460a-5cfa-91a8-282a85ae31aa
+		summarizeBy: none
+		sourceColumn: id_localidad
+
+		annotation SummarizationSetBy = User
+
+	column id_evento
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 50268bc7-82e2-5d23-9f29-8768baaa5856
+		summarizeBy: none
+		sourceColumn: id_evento
+
+		annotation SummarizationSetBy = User
+
+	column casos
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9890ab22-240e-58e5-aaaa-b8d3c94e3166
+		summarizeBy: none
+		sourceColumn: casos
+
+		annotation SummarizationSetBy = User
+
+	partition hecho_zoonosis = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "hecho_zoonosis.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    // Un texto vacío significa que la fuente no publica el dato
+				    Vacios = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+				    // "en-US": los archivos usan punto decimal, sin importar el idioma del equipo
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"anio", Int64.Type}, {"id_localidad", Int64.Type}, {"id_evento", Int64.Type}, {"casos", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,45 @@
+table dim_tamanio
+	lineageTag: 55a705b9-28f7-5994-aa32-5758ee82adaa
+
+	column id_tamanio
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7755bcf6-aa35-5edd-8322-8bbe20e59024
+		summarizeBy: none
+		sourceColumn: id_tamanio
+
+		annotation SummarizationSetBy = User
+
+	column tamanio
+		dataType: string
+		lineageTag: 8e25684a-7a7a-57a1-8ca6-e594244eda07
+		summarizeBy: none
+		sourceColumn: tamanio
+		sortByColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	column orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ab67032e-2f73-50f4-b7e3-2ed33d2d942e
+		summarizeBy: none
+		sourceColumn: orden
+
+		annotation SummarizationSetBy = User
+
+	partition dim_tamanio = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "dim_tamanio.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    // "en-US": los archivos usan punto decimal, sin importar el idioma del equipo
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"id_tamanio", Int64.Type}, {"tamanio", type text}, {"orden", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

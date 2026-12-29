@@ -1,0 +1,110 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "a3786b5bb660d4350f0b",
+  "position": {
+    "x": 847.99999999999989,
+    "y": 95.999999999999986,
+    "z": 1008,
+    "height": 272,
+    "width": 368,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_localidad"
+                    }
+                  },
+                  "Property": "localidad"
+                }
+              },
+              "queryRef": "dim_localidad.localidad",
+              "nativeQueryRef": "Localidad",
+              "active": true,
+              "displayName": "Localidad"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hecho_animal"
+                    }
+                  },
+                  "Property": "Total Animales Registrados"
+                }
+              },
+              "queryRef": "hecho_animal.Total Animales Registrados",
+              "nativeQueryRef": "Total Animales Registrados",
+              "displayName": "Total Animales Registrados"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "hecho_animal"
+                  }
+                },
+                "Property": "Total Animales Registrados"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Animales Registrados por Localidad'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

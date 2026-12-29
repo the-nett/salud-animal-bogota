@@ -1,0 +1,73 @@
+table hecho_cumplimiento
+	lineageTag: 82224bc5-6410-5635-85f8-ca9365b32528
+
+	/// Establecimientos que reportaron zoonosis.
+	measure 'Establecimientos que Reportaron' = SUM(hecho_cumplimiento[establecimientos_reportaron])
+		formatString: #,0
+		lineageTag: 25ce201d-ad9a-55e2-8585-7b9a87d46fd6
+
+	/// Establecimientos que debían reportar.
+	measure 'Total Establecimientos Registrados' = SUM(hecho_cumplimiento[establecimientos_registrados])
+		formatString: #,0
+		lineageTag: afd486b1-a796-55c2-af45-67650fe8c737
+
+	/// Establecimientos que reportaron sobre los registrados.
+	measure '% Cumplimiento Reporte Zoonosis' = DIVIDE([Establecimientos que Reportaron], [Total Establecimientos Registrados])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 31c6e9f4-90a5-5341-88af-e25f2d1906db
+
+	column anio
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e4e7df62-29bb-524c-933b-980a2ee82f81
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = User
+
+	column id_localidad
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e043a5af-3ade-55ea-a13d-f780197500e8
+		summarizeBy: none
+		sourceColumn: id_localidad
+
+		annotation SummarizationSetBy = User
+
+	column establecimientos_reportaron
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3b88ba2c-0fcd-569b-b2dd-7ec4e9695eb2
+		summarizeBy: none
+		sourceColumn: establecimientos_reportaron
+
+		annotation SummarizationSetBy = User
+
+	column establecimientos_registrados
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 660d1800-0e0e-5130-aa6a-422105bc593b
+		summarizeBy: none
+		sourceColumn: establecimientos_registrados
+
+		annotation SummarizationSetBy = User
+
+	partition hecho_cumplimiento = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "hecho_cumplimiento.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    // Un texto vacío significa que la fuente no publica el dato
+				    Vacios = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+				    // "en-US": los archivos usan punto decimal, sin importar el idioma del equipo
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"anio", Int64.Type}, {"id_localidad", Int64.Type}, {"establecimientos_reportaron", Int64.Type}, {"establecimientos_registrados", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,121 @@
+table hecho_vacunacion
+	lineageTag: 083dcf9c-2bf2-592b-86ae-1210d8c15552
+
+	/// Animales estimados. Sin localidad elegida usa el total oficial del Distrito.
+	measure 'Num Mascotas' =
+			IF(
+			    ISCROSSFILTERED(dim_localidad[localidad]),
+			    SUM(hecho_vacunacion[animales_estimados]),
+			    SUM(hecho_vacunacion_distrito[animales_estimados])
+			)
+		formatString: #,0
+		lineageTag: 59f3f7b2-1352-5945-a4ea-4346241e4354
+
+	/// Vacunas aplicadas por el sector público.
+	measure 'Total de vacunas aplicadas por el sector público' =
+			IF(
+			    ISCROSSFILTERED(dim_localidad[localidad]),
+			    SUM(hecho_vacunacion[vacunas_publico]),
+			    SUM(hecho_vacunacion_distrito[vacunas_publico])
+			)
+		formatString: #,0
+		lineageTag: aec37131-49c9-526e-839b-61f73c172f97
+
+	/// Por localidad solo existe desde 2022; antes la fuente publica únicamente el total de la ciudad.
+	measure 'Total de vacunas aplicadas por el sector privado' =
+			IF(
+			    ISCROSSFILTERED(dim_localidad[localidad]),
+			    SUM(hecho_vacunacion[vacunas_privado]),
+			    SUM(hecho_vacunacion_distrito[vacunas_privado])
+			)
+		formatString: #,0
+		lineageTag: a4aef9aa-20dd-5d91-82ca-ed04390495b2
+
+	/// Sector público más privado. Por localidad queda vacío antes de 2022, porque falta el sector privado.
+	measure 'Num Vacunas' =
+			IF(
+			    ISCROSSFILTERED(dim_localidad[localidad]),
+			    SUMX(FILTER(hecho_vacunacion, NOT ISBLANK(hecho_vacunacion[vacunas_privado])), hecho_vacunacion[vacunas_publico] + hecho_vacunacion[vacunas_privado]),
+			    SUM(hecho_vacunacion_distrito[vacunas_publico]) + SUM(hecho_vacunacion_distrito[vacunas_privado])
+			)
+		formatString: #,0
+		lineageTag: 2d55bf20-1375-5630-b97a-211ba819efac
+
+	/// Vacunas aplicadas sobre animales estimados. En 2025 cambió el censo: no es comparable con años anteriores.
+	measure 'Porcentaje Cobertura' =
+			DIVIDE(
+			    [Num Vacunas],
+			    IF(
+			        ISCROSSFILTERED(dim_localidad[localidad]),
+			        SUMX(FILTER(hecho_vacunacion, NOT ISBLANK(hecho_vacunacion[vacunas_privado])), hecho_vacunacion[animales_estimados]),
+			        SUM(hecho_vacunacion_distrito[animales_estimados])
+			    )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 2e1026d7-42f1-5a4f-9b8f-4fcceb569d27
+
+	column anio
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 35aae62e-36d4-5e0d-ab9f-69c76fec18a2
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = User
+
+	column id_localidad
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 96280356-8153-5bd2-adcf-86b90a4d6fda
+		summarizeBy: none
+		sourceColumn: id_localidad
+
+		annotation SummarizationSetBy = User
+
+	column vacunas_publico
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1c277467-4ba9-5ef6-af26-a3be3e396380
+		summarizeBy: none
+		sourceColumn: vacunas_publico
+
+		annotation SummarizationSetBy = User
+
+	column vacunas_privado
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 23e12b87-a315-5bfb-acd3-ce090d0179d3
+		summarizeBy: none
+		sourceColumn: vacunas_privado
+
+		annotation SummarizationSetBy = User
+
+	column animales_estimados
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 79fa7636-a476-5eff-9f01-0dc8ffb3cd09
+		summarizeBy: none
+		sourceColumn: animales_estimados
+
+		annotation SummarizationSetBy = User
+
+	partition hecho_vacunacion = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "hecho_vacunacion.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    // Un texto vacío significa que la fuente no publica el dato
+				    Vacios = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+				    // "en-US": los archivos usan punto decimal, sin importar el idioma del equipo
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"anio", Int64.Type}, {"id_localidad", Int64.Type}, {"vacunas_publico", Int64.Type}, {"vacunas_privado", Int64.Type}, {"animales_estimados", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

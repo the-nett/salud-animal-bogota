@@ -1,0 +1,52 @@
+relationship e53d49b0-dbc5-50fd-8373-12ee50dc156f
+	fromColumn: hecho_animal.id_especie
+	toColumn: dim_especie.id_especie
+
+relationship 3e5ae4e1-0aec-5202-9257-5c4a9e7cd671
+	fromColumn: hecho_animal.id_sexo
+	toColumn: dim_sexo.id_sexo
+
+relationship 15d97740-55bc-5526-8969-92b369038b11
+	fromColumn: hecho_animal.id_tamanio
+	toColumn: dim_tamanio.id_tamanio
+
+relationship 9234ef94-4c31-5e7f-96d5-5cfa3a27801a
+	fromColumn: hecho_animal.id_peligrosidad
+	toColumn: dim_peligrosidad.id_peligrosidad
+
+relationship cdfce070-062e-5efb-a5a7-b84259e03cd7
+	fromColumn: hecho_animal.id_localidad
+	toColumn: dim_localidad.id_localidad
+
+relationship 6bf92840-54e6-591d-94ed-01f56956e28e
+	fromColumn: hecho_vacunacion.id_localidad
+	toColumn: dim_localidad.id_localidad
+
+relationship 8394b57d-e16b-5569-af38-c265e3f0b768
+	fromColumn: hecho_cumplimiento.id_localidad
+	toColumn: dim_localidad.id_localidad
+
+relationship 7e013ca9-5a7e-54ba-8201-ef58d60cb117
+	fromColumn: hecho_zoonosis.id_localidad
+	toColumn: dim_localidad.id_localidad
+
+relationship a5ed557f-9966-511e-984d-46989f89f1e9
+	fromColumn: hecho_zoonosis.id_evento
+	toColumn: dim_evento.id_evento
+
+relationship 3a15a206-2eee-5a26-9b28-f8c0f917ce87
+	fromColumn: hecho_vacunacion.anio
+	toColumn: dim_anio.anio
+
+relationship 7472dc1b-aff5-528b-8562-9f7bc2243796
+	fromColumn: hecho_vacunacion_distrito.anio
+	toColumn: dim_anio.anio
+
+relationship 397d5d09-5d4d-5a8e-bd86-5972642bad41
+	fromColumn: hecho_cumplimiento.anio
+	toColumn: dim_anio.anio
+
+relationship ec0f6b6d-5c16-5407-9d94-42fef99ff7d4
+	fromColumn: hecho_zoonosis.anio
+	toColumn: dim_anio.anio
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SaludAnimalBogota"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d7e5c65f-9514-5222-ac54-8836f47aecf5"
+  }
+}

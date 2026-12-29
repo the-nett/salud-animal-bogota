@@ -1,0 +1,109 @@
+table hecho_animal
+	lineageTag: 492636a2-f802-5e47-a7a6-cafe12f5fc35
+
+	/// Registros de animales con microchip y localidad válida (corte julio 2020).
+	measure 'Total Animales Registrados' = COUNTROWS(hecho_animal)
+		formatString: #,0
+		lineageTag: 825071b7-d1ab-51d8-8cc3-b9c8a81a858d
+
+	/// Perros registrados.
+	measure 'Total Caninos' = CALCULATE([Total Animales Registrados], KEEPFILTERS(dim_especie[especie] = "Canino"))
+		formatString: #,0
+		lineageTag: 72554c22-5d91-58e6-85c5-bed90b26c817
+
+	/// Gatos registrados.
+	measure 'Total Felinos' = CALCULATE([Total Animales Registrados], KEEPFILTERS(dim_especie[especie] = "Felino"))
+		formatString: #,0
+		lineageTag: 5ceb7d9b-c8a8-54f8-8296-507aa3b015fe
+
+	/// Animales registrados como potencialmente peligrosos.
+	measure 'Total Potencialmente Peligrosos' = CALCULATE([Total Animales Registrados], KEEPFILTERS(dim_peligrosidad[es_peligroso] = "SI"))
+		formatString: #,0
+		lineageTag: 8544d478-ce46-51b2-b3d8-81bfe0484428
+
+	/// Proporción sobre el total de animales registrados.
+	measure '% Potencialmente Peligrosos' = DIVIDE([Total Potencialmente Peligrosos], [Total Animales Registrados])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bdda7803-2299-5dbb-aed2-badd6f22e6ea
+
+	column id_animal
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b0a7a873-ef44-588f-af2f-0c9448a7bb50
+		summarizeBy: none
+		sourceColumn: id_animal
+
+		annotation SummarizationSetBy = User
+
+	column id_especie
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5255c96f-3a6b-57f9-a073-c0ed6667bb5e
+		summarizeBy: none
+		sourceColumn: id_especie
+
+		annotation SummarizationSetBy = User
+
+	column id_sexo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 97aa06da-c2ba-5b3b-9c55-c35e2e9365fc
+		summarizeBy: none
+		sourceColumn: id_sexo
+
+		annotation SummarizationSetBy = User
+
+	column id_tamanio
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 60a9fafd-9dea-5ab2-b2d7-5d7bd04adfb8
+		summarizeBy: none
+		sourceColumn: id_tamanio
+
+		annotation SummarizationSetBy = User
+
+	column id_peligrosidad
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 068e7978-12dc-53b2-9834-8704769c05d7
+		summarizeBy: none
+		sourceColumn: id_peligrosidad
+
+		annotation SummarizationSetBy = User
+
+	column id_localidad
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ae3e08dc-6e03-5574-b422-54ba5aea8fe0
+		summarizeBy: none
+		sourceColumn: id_localidad
+
+		annotation SummarizationSetBy = User
+
+	column chip_repetido
+		dataType: string
+		lineageTag: dc16e94b-de19-500f-9c17-96983b7fc75a
+		summarizeBy: none
+		sourceColumn: chip_repetido
+
+		annotation SummarizationSetBy = User
+
+	partition hecho_animal = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "hecho_animal.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    // "en-US": los archivos usan punto decimal, sin importar el idioma del equipo
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"id_animal", Int64.Type}, {"id_especie", Int64.Type}, {"id_sexo", Int64.Type}, {"id_tamanio", Int64.Type}, {"id_peligrosidad", Int64.Type}, {"id_localidad", Int64.Type}, {"chip_repetido", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

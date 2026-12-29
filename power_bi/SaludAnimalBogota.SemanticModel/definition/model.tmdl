@@ -1,0 +1,27 @@
+model Model
+	culture: es-CO
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["RutaDatos", "hecho_animal", "hecho_vacunacion", "hecho_vacunacion_distrito", "hecho_cumplimiento", "hecho_zoonosis", "dim_anio", "dim_especie", "dim_sexo", "dim_tamanio", "dim_peligrosidad", "dim_localidad", "dim_evento"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table hecho_animal
+ref table hecho_vacunacion
+ref table hecho_vacunacion_distrito
+ref table hecho_cumplimiento
+ref table hecho_zoonosis
+ref table dim_anio
+ref table dim_especie
+ref table dim_sexo
+ref table dim_tamanio
+ref table dim_peligrosidad
+ref table dim_localidad
+ref table dim_evento
+

@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "af2226d60c827e49bb97",
+  "displayName": "Casos Notificados de Zoonosis — Bogotá D.C.",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Cut-Right-Square'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Cut-Right-Square.svg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#d2d2d2'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "337L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "f2d1b9d974f12ab60c93",
+      "target": "abe225b07efa3a874d5e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "a5b4b7bd1b992e01e9fb",
+      "target": "abe225b07efa3a874d5e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f2d1b9d974f12ab60c93",
+      "target": "10fc2e0445b3e7cb0185",
+      "type": "DataFilter"
+    },
+    {
+      "source": "a5b4b7bd1b992e01e9fb",
+      "target": "10fc2e0445b3e7cb0185",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f2d1b9d974f12ab60c93",
+      "target": "873a83037faa8d284ab1",
+      "type": "DataFilter"
+    },
+    {
+      "source": "a5b4b7bd1b992e01e9fb",
+      "target": "873a83037faa8d284ab1",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f2d1b9d974f12ab60c93",
+      "target": "ae1d2240e7f0e34b22d0",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f2d1b9d974f12ab60c93",
+      "target": "7cb11ddf5fae35cd1191",
+      "type": "DataFilter"
+    },
+    {
+      "source": "a5b4b7bd1b992e01e9fb",
+      "target": "7cb11ddf5fae35cd1191",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f2d1b9d974f12ab60c93",
+      "target": "737d4e338ff845d8a0f5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a5b4b7bd1b992e01e9fb",
+      "target": "737d4e338ff845d8a0f5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f2d1b9d974f12ab60c93",
+      "target": "84d2cb92d17e8febafcc",
+      "type": "NoFilter"
+    }
+  ]
+}

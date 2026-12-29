@@ -1,0 +1,50 @@
+table dim_evento
+	lineageTag: c1e3f554-594a-5c81-935a-e4b42db880ee
+
+	column id_evento
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 16527f2a-4be0-55e8-96d0-e3ed67e8c725
+		summarizeBy: none
+		sourceColumn: id_evento
+
+		annotation SummarizationSetBy = User
+
+	column evento
+		dataType: string
+		lineageTag: d290009c-430e-5066-8f30-417f6b040d34
+		summarizeBy: none
+		sourceColumn: evento
+
+		annotation SummarizationSetBy = User
+
+	column especie_afectada
+		dataType: string
+		lineageTag: 0c5ed0fc-3776-5f12-bed6-bfd477645890
+		summarizeBy: none
+		sourceColumn: especie_afectada
+
+		annotation SummarizationSetBy = User
+
+	column enfermedad
+		dataType: string
+		lineageTag: 7d371883-5a97-5726-8fdb-44a04b1543a8
+		summarizeBy: none
+		sourceColumn: enfermedad
+
+		annotation SummarizationSetBy = User
+
+	partition dim_evento = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "dim_evento.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    // "en-US": los archivos usan punto decimal, sin importar el idioma del equipo
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"id_evento", Int64.Type}, {"evento", type text}, {"especie_afectada", type text}, {"enfermedad", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

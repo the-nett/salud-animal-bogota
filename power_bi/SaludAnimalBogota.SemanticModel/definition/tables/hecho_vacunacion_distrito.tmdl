@@ -1,0 +1,59 @@
+table hecho_vacunacion_distrito
+	isHidden
+	lineageTag: 1b8dfcad-2faa-56f7-a592-b1d81a1ba1a0
+
+	column anio
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9221e029-9196-5caf-9a5c-1c31541e225f
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = User
+
+	column vacunas_publico
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 11f147e9-9ec2-5a6b-af30-21728e6d78cc
+		summarizeBy: none
+		sourceColumn: vacunas_publico
+
+		annotation SummarizationSetBy = User
+
+	column vacunas_privado
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 96f09b6d-9278-52a4-93ca-2a25f91385e3
+		summarizeBy: none
+		sourceColumn: vacunas_privado
+
+		annotation SummarizationSetBy = User
+
+	column animales_estimados
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 721f02ce-89b9-587f-91c3-a905d554b76d
+		summarizeBy: none
+		sourceColumn: animales_estimados
+
+		annotation SummarizationSetBy = User
+
+	partition hecho_vacunacion_distrito = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "hecho_vacunacion_distrito.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    // Un texto vacío significa que la fuente no publica el dato
+				    Vacios = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+				    // "en-US": los archivos usan punto decimal, sin importar el idioma del equipo
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"anio", Int64.Type}, {"vacunas_publico", Int64.Type}, {"vacunas_privado", Int64.Type}, {"animales_estimados", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

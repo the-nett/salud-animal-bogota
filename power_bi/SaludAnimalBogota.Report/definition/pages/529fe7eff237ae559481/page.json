@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "529fe7eff237ae559481",
+  "displayName": "Cumplimiento de Reporte de Zoonosis",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Cut-Right-Square'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Cut-Right-Square.svg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#d2d2d2'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "337L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "251d3b371142c2737fb4",
+      "target": "148b929a037b389a3a97",
+      "type": "DataFilter"
+    },
+    {
+      "source": "04b3e8d2ea1b23f24538",
+      "target": "148b929a037b389a3a97",
+      "type": "DataFilter"
+    },
+    {
+      "source": "251d3b371142c2737fb4",
+      "target": "4ce4e5f6737b3adbb4c8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "04b3e8d2ea1b23f24538",
+      "target": "4ce4e5f6737b3adbb4c8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "251d3b371142c2737fb4",
+      "target": "6cd2fbdbc5d885298926",
+      "type": "DataFilter"
+    }
+  ]
+}

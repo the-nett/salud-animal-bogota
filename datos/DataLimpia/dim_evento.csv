@@ -1,0 +1,44 @@
+id_evento,evento,especie_afectada,enfermedad
+1,Ancylostoma,Caninos,Ancylostoma
+2,Anticuerpos Borrelia Burgdorferi,Caninos,Anticuerpos Borrelia Burgdorferi
+3,Bartonella,Felinos,Bartonella
+4,Borreliosis,Caninos,Borreliosis
+5,Brucelósis,Caninos,Brucelosis
+6,Brucelósis,Felinos,Brucelosis
+7,Brucelósis,caninos,Brucelosis
+8,Campilobacteriosis,Felinos,Campilobacteriosis
+9,Clostridiosis,Caninos,Clostridiosis
+10,Clostridiosis,Felinos,Clostridiosis
+11,Coccidiosis,Caninos,Coccidiosis
+12,Coccidiosis,Felinos,Coccidiosis
+13,Criptococosis,Caninos,Criptococosis
+14,Dermatomicosis,Felinos,Dermatomicosis
+15,Dipilidiasis,Caninos,Dipilidiasis
+16,Dipilidiasis,Felinos,Dipilidiasis
+17,Ehrlichia Canis,Caninos,Ehrlichia Canis
+18,Escherichia coli,caninos,Escherichia coli
+19,Esplenitis micótica,Caninos,Esplenitis micótica
+20,Giardiasis,Caninos,Giardiasis
+21,Giardiasis,Felinos,Giardiasis
+22,Giardiosis,Felinos,Giardiasis
+23,Leishmaniasis,Caninos,Leishmaniasis
+24,Leishmaniasis,Felinos,Leishmaniasis
+25,Leptospirósis,Caninos,Leptospirosis
+26,Leptospirósis,Felinos,Leptospirosis
+27,Malassezia,Caninos,Malassezia
+28,Malassezia,Felinos,Malassezia
+29,Neospora,Caninos,Neospora
+30,Otro,Caninos,Otro
+31,Salmonelosis,Caninos,Salmonelosis
+32,Salomonelosis,Caninos,Salmonelosis
+33,Sarna  Sarcóptica,Felinos,Sarna Sarcóptica
+34,Sarna  Sarcóptica,Otro,Sarna Sarcóptica
+35,Sarna Demodecica,Caninos,Sarna Demodécica
+36,Sarna Demodécica,Caninos,Sarna Demodécica
+37,Sarna Demodécica,Felinos,Sarna Demodécica
+38,Sarna Sarcóptica,Caninos,Sarna Sarcóptica
+39,Sarna Sarcóptica,Felinos,Sarna Sarcóptica
+40,Sarna Sarcóptica,Otro,Sarna Sarcóptica
+41,Toxoplasmosis,Caninos,Toxoplasmosis
+42,Toxoplasmosis,Felinos,Toxoplasmosis
+43,salmonelosis,Caninos,Salmonelosis

@@ -1,0 +1,34 @@
+table dim_especie
+	lineageTag: c0972236-2625-5225-bdad-6b45d27d60fe
+
+	column id_especie
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fb5621be-2e13-5af1-b811-9bca539363a4
+		summarizeBy: none
+		sourceColumn: id_especie
+
+		annotation SummarizationSetBy = User
+
+	column especie
+		dataType: string
+		lineageTag: ccb1518f-0d8d-502c-b066-f24a6bd109fd
+		summarizeBy: none
+		sourceColumn: especie
+
+		annotation SummarizationSetBy = User
+
+	partition dim_especie = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "dim_especie.csv"), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    // "en-US": los archivos usan punto decimal, sin importar el idioma del equipo
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"id_especie", Int64.Type}, {"especie", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

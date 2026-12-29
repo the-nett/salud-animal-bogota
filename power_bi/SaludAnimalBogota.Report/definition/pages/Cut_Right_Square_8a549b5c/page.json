@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "Cut_Right_Square_8a549b5c",
+  "displayName": "Cobertura de Vacunación Antirrábica — Bogotá D.C.",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Cut-Right-Square'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Cut-Right-Square.svg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#d2d2d2'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "337L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "d3bab02d7399f4e6632c",
+      "target": "968308856dcc01b1e03f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "aeebed97b7d54d87ec63",
+      "target": "filledMap29774334425306651",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d3bab02d7399f4e6632c",
+      "target": "filledMap29774334425306651",
+      "type": "DataFilter"
+    },
+    {
+      "source": "aeebed97b7d54d87ec63",
+      "target": "5d959ae04b94584a541a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d3bab02d7399f4e6632c",
+      "target": "5d959ae04b94584a541a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "aeebed97b7d54d87ec63",
+      "target": "968308856dcc01b1e03f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "aeebed97b7d54d87ec63",
+      "target": "bf864908739fdcba4104",
+      "type": "DataFilter"
+    },
+    {
+      "source": "aeebed97b7d54d87ec63",
+      "target": "e2df30b298747fb4d8f4",
+      "type": "DataFilter"
+    }
+  ]
+}

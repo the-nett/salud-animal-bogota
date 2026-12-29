@@ -1,0 +1,113 @@
+table dim_localidad
+	lineageTag: 6138bd76-6292-5446-9b32-4f98babd55f1
+
+	column id_localidad
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f274a346-4583-5a7d-bd72-09af5ae32900
+		summarizeBy: none
+		sourceColumn: id_localidad
+
+		annotation SummarizationSetBy = User
+
+	column localidad
+		dataType: string
+		lineageTag: f6d28694-b224-5fc7-8b75-276eda5d8dba
+		summarizeBy: none
+		sourceColumn: localidad
+
+		annotation SummarizationSetBy = User
+
+	column total_mascotas
+		dataType: int64
+		formatString: 0
+		lineageTag: 654fe01d-f25f-5f0d-80eb-eafd9f832937
+		summarizeBy: none
+		sourceColumn: total_mascotas
+
+		annotation SummarizationSetBy = User
+
+	column pct_caninos
+		dataType: double
+		lineageTag: a645a3e5-3662-518d-96c9-b580d9b03c1d
+		summarizeBy: none
+		sourceColumn: pct_caninos
+
+		annotation SummarizationSetBy = User
+
+	column pct_felinos
+		dataType: double
+		lineageTag: 34e87d73-84f0-561c-bc71-7a7dfa381c55
+		summarizeBy: none
+		sourceColumn: pct_felinos
+
+		annotation SummarizationSetBy = User
+
+	column pct_peligrosos
+		dataType: double
+		lineageTag: 4e328e10-9826-5621-8a80-b951ae083639
+		summarizeBy: none
+		sourceColumn: pct_peligrosos
+
+		annotation SummarizationSetBy = User
+
+	column pct_hembras
+		dataType: double
+		lineageTag: 8f173099-5fbc-516b-b20a-37742286224e
+		summarizeBy: none
+		sourceColumn: pct_hembras
+
+		annotation SummarizationSetBy = User
+
+	column sub_red
+		dataType: string
+		lineageTag: 3562bcf1-3b91-5bf1-993e-ad0ec96d52df
+		summarizeBy: none
+		sourceColumn: sub_red
+
+		annotation SummarizationSetBy = User
+
+	column cod_localidad
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a02e8c8d-7990-5d96-bd8f-1d2ba2160489
+		summarizeBy: none
+		sourceColumn: cod_localidad
+
+		annotation SummarizationSetBy = User
+
+	column latitud
+		dataType: double
+		lineageTag: f0cdb366-5492-55ed-ae5e-bee7813ec887
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitud
+
+		annotation SummarizationSetBy = User
+
+	column longitud
+		dataType: double
+		lineageTag: 1fbb4d6e-6b31-50a8-aac2-ac9d21b0056a
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitud
+
+		annotation SummarizationSetBy = User
+
+	partition dim_localidad = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "dim_localidad.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    // Un texto vacío significa que la fuente no publica el dato
+				    Vacios = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+				    // "en-US": los archivos usan punto decimal, sin importar el idioma del equipo
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"id_localidad", Int64.Type}, {"localidad", type text}, {"total_mascotas", Int64.Type}, {"pct_caninos", type number}, {"pct_felinos", type number}, {"pct_peligrosos", type number}, {"pct_hembras", type number}, {"sub_red", type text}, {"cod_localidad", Int64.Type}, {"latitud", type number}, {"longitud", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,8 @@
+# Contiene los números de microchip: no se publica
+datos/Raw/reporte_corte_31_07_2020_microchips.csv
+*.pbix
+_version_anterior/
+__pycache__/
+.venv/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

@@ -1,0 +1,34 @@
+table dim_peligrosidad
+	lineageTag: 5f6f8727-9e1d-5e38-aa57-99783dc9adb5
+
+	column id_peligrosidad
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 340d0aaa-83dd-5297-9ce2-c7e439d3a776
+		summarizeBy: none
+		sourceColumn: id_peligrosidad
+
+		annotation SummarizationSetBy = User
+
+	column es_peligroso
+		dataType: string
+		lineageTag: 72e4afe8-6e36-5bb4-abd5-376b33156986
+		summarizeBy: none
+		sourceColumn: es_peligroso
+
+		annotation SummarizationSetBy = User
+
+	partition dim_peligrosidad = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "dim_peligrosidad.csv"), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    // "en-US": los archivos usan punto decimal, sin importar el idioma del equipo
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"id_peligrosidad", Int64.Type}, {"es_peligroso", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+
