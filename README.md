@@ -8,11 +8,11 @@ Proceso en Python (pandas) que une cuatro fuentes públicas en un modelo estrell
 
 Tablero en Power BI conectado al modelo estrella que genera este proceso. Tiene cuatro páginas; las tres primeras se pueden filtrar por año y localidad.
 
-**[Ver el tablero en vivo](https://app.powerbi.com/view?r=eyJrIjoiNDlhZWJiN2EtYjc4My00ZTRiLThkMDItZTQyNzg0OTdmYzFiIiwidCI6IjA3ZGE2N2EwLTFmNDMtNGU4Yy05NzdmLTVmODhiNjQ3MGVlNiIsImMiOjR9)** (se abre en el navegador, sin instalar nada; también puedes hacer clic en la primera imagen)
+**[Ver el tablero en vivo](https://app.powerbi.com/view?r=eyJrIjoiNDlhZWJiN2EtYjc4My00ZTRiLThkMDItZTQyNzg0OTdmYzFiIiwidCI6IjA3ZGE2N2EwLTFmNDMtNGU4Yy05NzdmLTVmODhiNjQ3MGVlNiIsImMiOjR9&pageName=Cut_Right_Square_8a549b5c)** (se abre en el navegador, sin instalar nada; también puedes hacer clic en la primera imagen)
 
 **Cobertura de vacunación antirrábica (2013 a 2025)**
 
-[![Página de cobertura de vacunación antirrábica, con el año 2024 seleccionado](imagenes/1_cobertura_antirrabica.png)](https://app.powerbi.com/view?r=eyJrIjoiNDlhZWJiN2EtYjc4My00ZTRiLThkMDItZTQyNzg0OTdmYzFiIiwidCI6IjA3ZGE2N2EwLTFmNDMtNGU4Yy05NzdmLTVmODhiNjQ3MGVlNiIsImMiOjR9)
+[![Página de cobertura de vacunación antirrábica, con el año 2024 seleccionado](imagenes/1_cobertura_antirrabica.png)](https://app.powerbi.com/view?r=eyJrIjoiNDlhZWJiN2EtYjc4My00ZTRiLThkMDItZTQyNzg0OTdmYzFiIiwidCI6IjA3ZGE2N2EwLTFmNDMtNGU4Yy05NzdmLTVmODhiNjQ3MGVlNiIsImMiOjR9&pageName=Cut_Right_Square_8a549b5c)
 
 **Casos notificados de zoonosis (2021 a 2025)**
 

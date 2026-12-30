@@ -8,11 +8,11 @@ A Python (pandas) pipeline that joins four public datasets into a star schema fo
 
 Power BI dashboard (in Spanish) connected to the star schema this pipeline produces. It has four pages; the first three can be filtered by year and district.
 
-**[View the live dashboard](https://app.powerbi.com/view?r=eyJrIjoiNDlhZWJiN2EtYjc4My00ZTRiLThkMDItZTQyNzg0OTdmYzFiIiwidCI6IjA3ZGE2N2EwLTFmNDMtNGU4Yy05NzdmLTVmODhiNjQ3MGVlNiIsImMiOjR9)** (opens in the browser, nothing to install; you can also click the first image)
+**[View the live dashboard](https://app.powerbi.com/view?r=eyJrIjoiNDlhZWJiN2EtYjc4My00ZTRiLThkMDItZTQyNzg0OTdmYzFiIiwidCI6IjA3ZGE2N2EwLTFmNDMtNGU4Yy05NzdmLTVmODhiNjQ3MGVlNiIsImMiOjR9&pageName=Cut_Right_Square_8a549b5c)** (opens in the browser, nothing to install; you can also click the first image)
 
 **Rabies vaccination coverage (2013 to 2025)**
 
-[![Rabies vaccination coverage page, with 2024 selected](imagenes/1_cobertura_antirrabica.png)](https://app.powerbi.com/view?r=eyJrIjoiNDlhZWJiN2EtYjc4My00ZTRiLThkMDItZTQyNzg0OTdmYzFiIiwidCI6IjA3ZGE2N2EwLTFmNDMtNGU4Yy05NzdmLTVmODhiNjQ3MGVlNiIsImMiOjR9)
+[![Rabies vaccination coverage page, with 2024 selected](imagenes/1_cobertura_antirrabica.png)](https://app.powerbi.com/view?r=eyJrIjoiNDlhZWJiN2EtYjc4My00ZTRiLThkMDItZTQyNzg0OTdmYzFiIiwidCI6IjA3ZGE2N2EwLTFmNDMtNGU4Yy05NzdmLTVmODhiNjQ3MGVlNiIsImMiOjR9&pageName=Cut_Right_Square_8a549b5c)
 
 **Reported zoonosis cases (2021 to 2025)**
 
